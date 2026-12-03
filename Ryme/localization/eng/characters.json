@@ -1,0 +1,16 @@
+{
+  "RYME-RYME.aromaPrinciple": "Lore",
+  "RYME-RYME.banter.alive.endTurnPing": "Co-op hurry up end turn ping message",
+  "RYME-RYME.banter.dead.endTurnPing": "...",
+  "RYME-RYME.cardsModifierDescription": "__ cards will now appear in rewards and shops.",
+  "RYME-RYME.cardsModifierTitle": "__ Cards",
+  "RYME-RYME.description": "Character Selection\nScreen Description",
+  "RYME-RYME.eventDeathPrevention": "Co-op survival line",
+  "RYME-RYME.goldMonologue": "Line spoken when obtaining a large amount of gold",
+  "RYME-RYME.possessiveAdjective": "his/her/its",
+  "RYME-RYME.pronounObject": "him/her/it",
+  "RYME-RYME.pronounPossessive": "his/hers/its",
+  "RYME-RYME.pronounSubject": "he/she/it",
+  "RYME-RYME.title": "The Ryme",
+  "RYME-RYME.titleObject": "The Ryme"
+}

@@ -1,0 +1,17 @@
+{
+  "RYME-SNOWBALL.description": "Deal {Damage:diff()} damage.",
+  "RYME-SNOWBALL.title": "Snowball",
+
+  "RYME-FREEZE.description": "Apply {FrostbiteAmount:diff()} [gold]Frostbite[/gold].",
+  "RYME-FREEZE.title": "Freeze",
+
+  "RYME-WARM_HEARTH.description": "While in hand, gain [blue]{Amount}[/blue] [gold]Block[/gold] at the end of your turn.",
+  "RYME-WARM_HEARTH.title": "Warm Hearth",
+
+  "RYME-WRAPPED_CARD.description": "",
+  "RYME-WRAPPED_CARD.title": "Wrapped Card",
+
+  "RYME-TEST_WRAP.description": "Test.",
+  "RYME-TEST_WRAP.title": "Test Wrap"
+  
+}
