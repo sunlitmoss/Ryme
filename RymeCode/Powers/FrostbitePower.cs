@@ -22,12 +22,12 @@ public class FrostbitePower : RymePower
         await Trigger(Owner);
     }
     
-    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
-    {
-        if (!participants.Contains(Owner)) return;
-        if (Amount > 0)
-            await PowerCmd.ModifyAmount(choiceContext, this, -1, null, null);
-    }
+    // public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    // {
+    //     if (!participants.Contains(Owner)) return;
+    //     if (Amount > 0)
+    //         await PowerCmd.ModifyAmount(choiceContext, this, -1, null, null);
+    // }
 
     private static async Task Trigger(Creature creature)
     {

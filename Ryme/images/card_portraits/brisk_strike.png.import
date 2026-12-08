@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3y12b5cbqx2w"
-path="res://.godot/imported/test_wrap.png-140195a14482a9d17c33d72335d89bd9.ctex"
+uid="uid://bm11o14jkn4hd"
+path="res://.godot/imported/brisk_strike.png-fc2ee6ecb74f637b23d0d8754e55dafb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Ryme/images/card_portraits/big/test_wrap.png"
-dest_files=["res://.godot/imported/test_wrap.png-140195a14482a9d17c33d72335d89bd9.ctex"]
+source_file="res://Ryme/images/card_portraits/brisk_strike.png"
+dest_files=["res://.godot/imported/brisk_strike.png-fc2ee6ecb74f637b23d0d8754e55dafb.ctex"]
 
 [params]
 

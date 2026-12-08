@@ -3,11 +3,11 @@
   "RYME-FROSTBITE_POWER.smartDescription": "Whenever [gold]Frostbite[/gold] is applied to this enemy, deal damage equal to their total [gold]Frostbite[/gold]. At the end of the enemy's turn, [gold]Frostbite[/gold] decreases by 2.",
   "RYME-FROSTBITE_POWER.title": "Frostbite",
 
-  "RYME-WARM_HEARTH_POWER.description": "At the end of your turn, gain [gold]Block[/gold].",
-  "RYME-WARM_HEARTH_POWER.smartDescription": "At the end of your turn, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
-  "RYME-WARM_HEARTH_POWER.title": "Warm Hearth",
-
   "RYME-SPLINTERING_POWER.description": "When you deal damage to an enemy with [gold]Frostbite[/gold], deal damage to all enemies.",
   "RYME-SPLINTERING_POWER.smartDescription": "When you deal damage to an enemy with [gold]Frostbite[/gold], deal {Amount} damage to all enemies.",
-  "RYME-SPLINTERING_POWER.title": "Splintering"
+  "RYME-SPLINTERING_POWER.title": "Splintering",
+
+  "RYME-FLURRY_POWER.description": "When you play a [gold]Flurry[/gold] card, it can gain a bonus effect. Lose ALL [gold]Flurry[/gold] at the end of your turn.",
+  "RYME-FLURRY_POWER.smartDescription": "When you play a [gold]Flurry[/gold] card, it can gain a bonus effect. Lose ALL [gold]Flurry[/gold] at the end of your turn.",
+  "RYME-FLURRY_POWER.title": "Flurry"
 }

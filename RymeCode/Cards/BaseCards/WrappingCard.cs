@@ -1,15 +1,25 @@
 using BaseLib.Abstracts;
+using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using Ryme.RymeCode.Utils;
 
 namespace Ryme.RymeCode.Cards.BaseCards;
 
-public abstract class WrappingCard(CardRarity cardRarity) : RymeCard(0, CardType.Skill, cardRarity, TargetType.Self)
+public abstract class WrappingCard<TMod>(CardRarity cardRarity) : RymeCard(0, CardType.Skill, cardRarity, TargetType.Self)
+            where TMod : CardModifier
 {
-    protected abstract CardModifier CreateBonus();   
+    private CardModifier CreateBonus()
+    {
+        var mod = ModelDbExtensions.CardModifier<TMod>(true);
+        mod.Amount = ModAmount;
+        return mod;
+    }
+    
+    protected abstract int ModAmount { get; }
     protected abstract int InitialCost { get; }      
     protected virtual Func<CardModel, bool>? WrapFilter => null;
     
@@ -29,5 +39,6 @@ public abstract class WrappingCard(CardRarity cardRarity) : RymeCard(0, CardType
 
         await CardCmd.Transform(selected, wrapped);
     }
-    
+
+    protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
 }

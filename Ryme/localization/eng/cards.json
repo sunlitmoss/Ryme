@@ -1,17 +1,26 @@
 {
-  "RYME-SNOWBALL.description": "Deal {Damage:diff()} damage.",
+  "RYME-SNOWBALL.description": "Deal {CalculatedDamage:diff()} damage. \nDeal {ExtraDamage:diff()} additional damage for each of your [gold]Flurry[/gold].",
   "RYME-SNOWBALL.title": "Snowball",
 
   "RYME-FREEZE.description": "Apply {FrostbiteAmount:diff()} [gold]Frostbite[/gold].",
   "RYME-FREEZE.title": "Freeze",
 
-  "RYME-WARM_HEARTH.description": "While in hand, gain [blue]{Amount}[/blue] [gold]Block[/gold] at the end of your turn.",
-  "RYME-WARM_HEARTH.title": "Warm Hearth",
-
-  "RYME-WRAPPED_CARD.description": "",
+  "RYME-WRAPPED_CARD.description": "Created by [gold]Wrapping[/gold] a card.",
   "RYME-WRAPPED_CARD.title": "Wrapped Card",
+  
+  "RYME-STURDY_PAPER.description": "Wrap a card. On unwrap it gains [gold]Retain[/gold].",
+  "RYME-STURDY_PAPER.title": "Sturdy Paper",
 
-  "RYME-TEST_WRAP.description": "Test.",
-  "RYME-TEST_WRAP.title": "Test Wrap"
+  "RYME-BRISK_STRIKE.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 2[/gold]: Gain {Energy:energyIcons()}.",
+  "RYME-BRISK_STRIKE.title": "Brisk Strike",
+
+  "RYME-GUST.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 3[/gold]: Damage ALL other enemies equal to damage dealt.",
+  "RYME-GUST.title": "Gust",
+
+  "RYME-NUMBING_BLOW.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 2[/gold]: Apply {Weak:diff()} [gold]Weak[/gold].",
+  "RYME-NUMBING_BLOW.title": "Numbing Blow",
+  
+  "RYME-PLOW.description": "Draw {Cards:diff()} cards. \nDiscard {Cards:diff()} cards. If they do not have [gold]Retain[/gold], [gold]Exhaust[/gold] them instead.",
+  "RYME-PLOW.title": "Plow"
   
 }

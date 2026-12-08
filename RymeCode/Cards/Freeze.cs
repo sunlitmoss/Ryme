@@ -17,7 +17,7 @@ public class Freeze() : RymeCard(1,
         HoverTipFactory.FromPower<FrostbitePower>(),
     ];
 
-    private DynamicVar FrostbiteAmount = new("FrostbiteAmount", 5m);
+    private DynamicVar FrostbiteAmount = new("FrostbiteAmount", 4m);
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -35,6 +35,6 @@ public class Freeze() : RymeCard(1,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["FrostbiteAmount"].UpgradeValueBy(2);
+        DynamicVars["FrostbiteAmount"].UpgradeValueBy(1);
     }
 }

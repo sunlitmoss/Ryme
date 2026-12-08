@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgns6vmpjhto7"
-path="res://.godot/imported/warm_hearth.png-61637eb01fb6e2ee50c2a2568bc44513.ctex"
+uid="uid://dmna4nd17t1ej"
+path="res://.godot/imported/sturdy_paper.png-19387907c488a79480f1472bf91b770a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Ryme/images/card_portraits/big/warm_hearth.png"
-dest_files=["res://.godot/imported/warm_hearth.png-61637eb01fb6e2ee50c2a2568bc44513.ctex"]
+source_file="res://Ryme/images/card_portraits/sturdy_paper.png"
+dest_files=["res://.godot/imported/sturdy_paper.png-19387907c488a79480f1472bf91b770a.ctex"]
 
 [params]
 

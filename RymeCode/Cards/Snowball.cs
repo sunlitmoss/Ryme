@@ -1,39 +1,75 @@
 using BaseLib.Abstracts;
+using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.ValueProps;
 using Ryme.RymeCode.Cards;
 using Ryme.RymeCode.Cards.BaseCards;
+using Ryme.RymeCode.Powers;
 using Ryme.RymeCode.Utils;
 
 namespace Ryme.RymeCode.Cards;
 
-
-public class Snowball() : RymeCard(1, CardType.Attack,
-    CardRarity.Common, TargetType.AnyEnemy)
+[Pool(typeof(TokenCardPool))]
+public class Snowball() : RymeCard(0, CardType.Attack,
+    CardRarity.Token, TargetType.AnyEnemy)
 {
-    public override Task AfterCardEnteredCombat(CardModel card)
-    {
-        if (card != this) return Task.CompletedTask;
-        CardModifier.AddModifier<DamageMullModifier>(this, 2);
-        return Task.CompletedTask;
-    }
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+    [
+        FlurryKeyword.Flurry,
+        CardKeyword.Exhaust
+    ];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(4, ValueProp.Move)
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new CalculationBaseVar(1),
+        new ExtraDamageVar(1),
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((c, _) =>
+            c.Owner.Creature.Powers.Count(p => p.GetType() == typeof(FlurryPower)))
     ];
 
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
-        CardPlay play)
+        CardPlay cardPlay)
     {
-        await Atk(choiceContext, play);
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        await DamageCmd.Attack(DynamicVars.CalculatedDamage)
+            .FromCard(this, cardPlay)            
+            .Targeting(cardPlay.Target)
+            .WithHitFx("vfx/vfx_attack_slash")
+            .Execute(choiceContext);    
     }
 
-    protected override void OnUpgrade()
+    protected override void OnUpgrade() =>
+        DynamicVars.Damage.UpgradeValueBy(1);
+    
+    public static async Task<CardModel?> CreateInHand(Player owner, ICombatState combatState, Player? creator = null)
     {
-        DynamicVars.Damage.BaseValue += 2;
+        return (await CreateInHand(owner, 1, combatState, creator)).FirstOrDefault();
+    }
+
+    public static async Task<IEnumerable<CardModel>> CreateInHand(Player owner, int count, ICombatState combatState, Player? creator = null)
+    {
+        if (count == 0)
+        {
+            return Array.Empty<CardModel>();
+        }
+        if (CombatManager.Instance.IsOverOrEnding)
+        {
+            return Array.Empty<CardModel>();
+        }
+        List<CardModel> snowballs = new List<CardModel>();
+        for (int i = 0; i < count; i++)
+            snowballs.Add(combatState.CreateCard<Snowball>(owner));
+        await CardPileCmd.AddGeneratedCardsToCombat(snowballs, PileType.Hand, creator ?? owner);
+        return snowballs;
     }
 }

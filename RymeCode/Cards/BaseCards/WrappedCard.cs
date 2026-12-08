@@ -1,13 +1,16 @@
 using BaseLib.Abstracts;
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using Ryme.RymeCode.Character;
+using Ryme.RymeCode.Extensions;
 
 namespace Ryme.RymeCode.Cards.BaseCards;
 
@@ -25,6 +28,9 @@ public class WrappedCard() : RymeCard(0, CardType.Skill, CardRarity.Token, Targe
     }
 
     public override string Title => _storedCard != null ? "Wrapped " + _storedCard.Title : "Wrapped Card";
+    public override string PortraitPath => _storedCard != null ? _storedCard.PortraitPath : $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
+    public override string CustomPortraitPath => _storedCard != null ? _storedCard.PortraitPath : $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
+
     
     protected override void DeepCloneFields()
     {
@@ -38,7 +44,11 @@ public class WrappedCard() : RymeCard(0, CardType.Skill, CardRarity.Token, Targe
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
-
+    
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromCard(_storedCard!)
+    ];
 
     public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,
         IReadOnlyList<Creature> participants,

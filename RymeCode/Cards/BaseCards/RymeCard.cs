@@ -44,7 +44,7 @@ public abstract class RymeCard(int cost, CardType type, CardRarity rarity, Targe
     
     protected async Task AoeAtk(PlayerChoiceContext choiceContext, CardPlay play, int hitCount = 1, string vfx = "vfx/vfx_attack_slash")
     {
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+        await DamageCmd.Attack(DynamicVars.Damage.IntValue)
             .WithHitCount(hitCount)
             .FromCard(this, play)
             .TargetingAllOpponents(CombatState!)
@@ -54,7 +54,7 @@ public abstract class RymeCard(int cost, CardType type, CardRarity rarity, Targe
     protected async Task SingleAtk(PlayerChoiceContext choiceContext, CardPlay play, int hitCount = 1, string vfx = "vfx/vfx_attack_slash")
     {
         ArgumentNullException.ThrowIfNull(play.Target, "play.Target");
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+        await DamageCmd.Attack(DynamicVars.Damage.IntValue)
             .FromCard(this, play)            
             .WithHitCount(hitCount)
             .Targeting(play.Target)
@@ -65,7 +65,7 @@ public abstract class RymeCard(int cost, CardType type, CardRarity rarity, Targe
     protected async Task RandomAtk(PlayerChoiceContext choiceContext, CardPlay play, 
         int hitCount = 1, string vfx = "vfx/vfx_attack_slash")
     {
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+        await DamageCmd.Attack(DynamicVars.Damage.IntValue)
             .WithHitCount(hitCount)
             .FromCard(this, play)
             .TargetingRandomOpponents(CombatState!)
