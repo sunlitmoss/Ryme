@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
@@ -19,19 +20,23 @@ public class WrappedCard() : RymeCard(0, CardType.Skill, CardRarity.Token, Targe
 {
     private CardModel? _storedCard { get; set; }
     private CardModifier? _bonusEffect { get; set; }
+    private CardModel? _wrappingCard { get; set; }
 
-    public void GetDataFromPaper(CardModel? storedCard, CardModifier? bonusEffect, int initialCost)
+    public void GetDataFromPaper(CardModel? storedCard, CardModifier? bonusEffect, int initialCost, CardModel? wrappingCard)
     {
         EnergyCost.SetThisCombat(initialCost);
         _storedCard = storedCard;
         _bonusEffect = bonusEffect;
+        _wrappingCard =  wrappingCard;
     }
 
     public override string Title => _storedCard != null ? "Wrapped " + _storedCard.Title : "Wrapped Card";
     public override string PortraitPath => _storedCard != null ? _storedCard.PortraitPath : $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
     public override string CustomPortraitPath => _storedCard != null ? _storedCard.PortraitPath : $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigCardImagePath();
-
-    
+    protected override void AddExtraArgsToDescription(LocString description)
+    {
+        description.Add("WrappingCard", _wrappingCard?.Title ?? "a Wrapping Card");
+    }
     protected override void DeepCloneFields()
     {
         base.DeepCloneFields();
@@ -47,7 +52,8 @@ public class WrappedCard() : RymeCard(0, CardType.Skill, CardRarity.Token, Targe
     
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromCard(_storedCard!)
+        HoverTipFactory.FromCard(_storedCard!),
+        HoverTipFactory.FromCard(_wrappingCard!)
     ];
 
     public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side,

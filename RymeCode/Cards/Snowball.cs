@@ -3,6 +3,7 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -32,8 +33,8 @@ public class Snowball() : RymeCard(0, CardType.Attack,
     [
         new CalculationBaseVar(1),
         new ExtraDamageVar(1),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((c, _) =>
-            c.Owner.Creature.Powers.Count(p => p.GetType() == typeof(FlurryPower)))
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel c, Creature? _) =>
+            c.Owner.Creature?.GetPowerAmount<FlurryPower>() ?? 0)
     ];
 
     protected override async Task OnPlay(

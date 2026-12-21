@@ -1,13 +1,13 @@
 {
-  "RYME-SNOWBALL.description": "Deal {CalculatedDamage:diff()} damage. \nDeal {ExtraDamage:diff()} additional damage for each of your [gold]Flurry[/gold].",
+  "RYME-SNOWBALL.description": "Deal {CalculatedDamage:diff()} damage. \nDeal {ExtraDamage:diff()} additional damage for your [gold]Flurry[/gold].",
   "RYME-SNOWBALL.title": "Snowball",
 
   "RYME-FREEZE.description": "Apply {FrostbiteAmount:diff()} [gold]Frostbite[/gold].",
   "RYME-FREEZE.title": "Freeze",
 
-  "RYME-WRAPPED_CARD.description": "Created by [gold]Wrapping[/gold] a card.",
+  "RYME-WRAPPED_CARD.description": "Wrapped by [gold]{WrappingCard}[/gold].",
   "RYME-WRAPPED_CARD.title": "Wrapped Card",
-  
+
   "RYME-STURDY_PAPER.description": "Wrap a card. On unwrap it gains [gold]Retain[/gold].",
   "RYME-STURDY_PAPER.title": "Sturdy Paper",
 
@@ -17,10 +17,87 @@
   "RYME-GUST.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 3[/gold]: Damage ALL other enemies equal to damage dealt.",
   "RYME-GUST.title": "Gust",
 
-  "RYME-NUMBING_BLOW.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 2[/gold]: Apply {Weak:diff()} [gold]Weak[/gold].",
+  "RYME-NUMBING_BLOW.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 2[/gold]: Apply {WeakPower:diff()} [gold]Weak[/gold].",
   "RYME-NUMBING_BLOW.title": "Numbing Blow",
+
+  "RYME-PLOW.description": "Draw {Cards:plural:a card|{} cards}. Discard {Cards:plural:a card|{} cards}. \nIf {Cards:plural:it does|they do} not have [gold]Retain[/gold], [gold]Exhaust[/gold] {Cards:plural:it|them} instead.",
+  "RYME-PLOW.title": "Plow",
   
-  "RYME-PLOW.description": "Draw {Cards:diff()} cards. \nDiscard {Cards:diff()} cards. If they do not have [gold]Retain[/gold], [gold]Exhaust[/gold] them instead.",
-  "RYME-PLOW.title": "Plow"
+  "RYME-FROZEN_BLOCKADE.description": "Gain {CalculatedBlock:diff()} [gold]Block[/gold]. \nGain {CalculationExtra:diff()} additional [gold]Block[/gold] for each of your [gold]Flurry[/gold].",
+  "RYME-FROZEN_BLOCKADE.title": "Frozen Blockade",
+
+  "RYME-TAKE_COVER.description": "Gain {Block:diff()} [gold]Block[/gold]. Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold] to ALL enemies.",
+  "RYME-TAKE_COVER.title": "Take Cover",
+
+  "RYME-ICE_DAGGER.description": "Deal {Damage:diff()} damage. \nApply {FrostbitePower:diff()} [gold]Frostbite[/gold]. \n[gold]Flurry 3[/gold]: Trigger [gold]Frostbite[/gold] {Repeat:diff()} {Repeat:plural:time|times}.",
+  "RYME-ICE_DAGGER.title": "Ice Dagger",
+
+  "RYME-PACK_AND_ROLL.description": "Deal {Damage:diff()} damage. \nGain {Snowball:diff()} [gold]Snowball[/gold]{Snowball:plural:|s}. \nGain {Snowball:diff()} [gold]Snowball[/gold]{Snowball:plural:|s} at the start of your next turn.",
+  "RYME-PACK_AND_ROLL.title": "Pack and Roll",
+
+  "RYME-FROSTED_PAPER.description": "Wrap an attack. On unwrap it applies [gold]Frostbite[/gold] equal to unblocked damage.",
+  "RYME-FROSTED_PAPER.title": "Frosted Paper",
   
+  "RYME-JINGLE.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 1[/gold]: Gain {Block:diff()} [gold]Block[/gold].",
+  "RYME-JINGLE.title": "Jingle",
+
+  "RYME-SHIVER.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 1[/gold]: Apply {WeakPower:diff()} [gold]Weak[/gold] and {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+  "RYME-SHIVER.title": "Shiver",
+
+  "RYME-COLD_RUSH.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 4[/gold]: Gain {Energy:energyIcons()}.",
+  "RYME-COLD_RUSH.title": "Cold Rush",
+
+  "RYME-FLUTTER.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 2[/gold]: Draw {Cards:plural:a card|{} cards}.",
+  "RYME-FLUTTER.title": "Flutter",
+
+  "RYME-WINDCHILL.description": "Deal {Damage:diff()} damage. \n[gold]Flurry 3[/gold]: Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+  "RYME-WINDCHILL.title": "Windchill",
+
+  "RYME-SCATTER.description": "Deal {Damage:diff()} damage {Repeat:plural:time|{} times}. \n[gold]Flurry 2[/gold]: Hits an additional {Repeat:plural:time|{} times}.",
+  "RYME-SCATTER.title": "Scatter",
+
+  "RYME-SWEEPING_STORM.description": "Deal {Damage:diff()} damage to ALL enemies. \n[gold]Flurry 3[/gold]: Hits an additional time.",
+  "RYME-SWEEPING_STORM.title": "Sweeping Storm",
+  
+  "RYME-ICICLE.description": "Deal {Damage:diff()} damage. \nApply {FrostbitePower:diff()} [gold]Frostbite[/gold].",
+  "RYME-ICICLE.title": "Icicle",
+
+  "RYME-INSULATE.description": "Gain {Block:diff()} [gold]Block[/gold].",
+  "RYME-INSULATE.title": "Insulate",
+  
+  "RYME-PERMAFROST.description": "Deal {Damage:diff()} damage {Repeat:plural:time|{} times} to ALL enemies. \n[gold]Flurry 3[/gold]: Your [gold]Flurry[/gold] does not reset next turn.",
+  "RYME-PERMAFROST.title": "Permafrost",
+  
+  "RYME-ICE_BOLT.description": "Deal {Damage:diff()} damage. \n[gold]Flurry {FlurryAmount}[/gold]: Return this to your hand, then double its damage and [gold]Flurry[/gold] requirement.",
+  "RYME-ICE_BOLT.title": "Ice Bolt",
+  
+  "RYME-GALE_FORCE.description": "Deal {CalculatedDamage:diff()} damage. \n[gold]Flurry 5[/gold]: Triple the damage.",
+  "RYME-GALE_FORCE.title": "Gale Force",
+  
+  "RYME-DRUM.description": "Deal {Damage:diff()} damage.{MullEffect}",
+  "RYME-DRUM.title": "Drum",
+  
+  "RYME-FROSTY_SLIDE.description": "Deal {Damage:diff()} damage. Gain {Block:diff()} [gold]Block[/gold].{MullEffect}",
+  "RYME-FROSTY_SLIDE.title": "Frosty Slide",
+
+  "RYME-AVALANCHE.description": "Deal {Damage:diff()} damage {Repeat:diff()} {Repeat:plural:time|times} to ALL enemies. \nSet this card's cost to 4.{MullEffect}",
+  "RYME-AVALANCHE.title": "Avalanche",
+
+  "RYME-STOCKPILE.description": "Add {Cards:diff()} [gold]Snowball[/gold]{Cards:plural:|s} to your [gold]Hand[/gold].{MullEffect}",
+  "RYME-STOCKPILE.title": "Stockpile",
+
+  "RYME-REVERBERATING_BLOW.description": "Deal {Damage:diff()} damage. \nReset [gold]Replay[/gold] amount.{MullEffect}",
+  "RYME-REVERBERATING_BLOW.title": "Reverberating Blow",
+
+  "RYME-PELT.description": "Deal {Damage:diff()} damage to a random enemy {Repeat:diff()} {Repeat:plural:time|times}. \nReset additional hits.{MullEffect}",
+  "RYME-PELT.title": "Pelt",
+
+  "RYME-BREW.description": "Gain {Energy:energyIcons()}.{MullEffect}",
+  "RYME-BREW.title": "Brew",
+
+  "RYME-VELVET_MANTLE.description": "Gain {PlatingPower:diff()} [gold]Plating[/gold].{MullEffect}",
+  "RYME-VELVET_MANTLE.title": "Velvet Mantle",
+
+  "RYME-VINTAGE_PAPER.description": "Wrap a card. \nUnwrap for 3[energy] to give it [gold]Mull[/gold] for all its values.",
+  "RYME-VINTAGE_PAPER.title": "Vintage Paper"
 }

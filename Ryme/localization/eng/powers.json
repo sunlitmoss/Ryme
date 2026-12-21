@@ -9,5 +9,13 @@
 
   "RYME-FLURRY_POWER.description": "When you play a [gold]Flurry[/gold] card, it can gain a bonus effect. Lose ALL [gold]Flurry[/gold] at the end of your turn.",
   "RYME-FLURRY_POWER.smartDescription": "When you play a [gold]Flurry[/gold] card, it can gain a bonus effect. Lose ALL [gold]Flurry[/gold] at the end of your turn.",
-  "RYME-FLURRY_POWER.title": "Flurry"
+  "RYME-FLURRY_POWER.title": "Flurry",
+
+  "RYME-SNOWBALL_NEXT_TURN_POWER.description": "At the start of your next turn, add [gold]Snowballs[/gold] to your hand.",
+  "RYME-SNOWBALL_NEXT_TURN_POWER.smartDescription": "At the start of your next turn, add [blue]{Amount}[/blue] {Amount:plural:[gold]Snowball[/gold]|[gold]Snowballs[/gold]} to your hand.",
+  "RYME-SNOWBALL_NEXT_TURN_POWER.title": "Snowball Next Turn",
+
+  "RYME-RETAIN_FLURRY_POWER.description": "At the start of your next turn, your [gold]Flurry[/gold] does not reset.",
+  "RYME-RETAIN_FLURRY_POWER.smartDescription": "At the start of your next {Amount:plural:turn|{} turns}, your [gold]Flurry[/gold] does not reset.",
+  "RYME-RETAIN_FLURRY_POWER.title": "Retain Flurry"
 }

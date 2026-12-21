@@ -41,6 +41,11 @@ public abstract class RymeCard(int cost, CardType type, CardRarity rarity, Targe
                 break;
         }
     }
+
+    protected async Task Block(CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    }
     
     protected async Task AoeAtk(PlayerChoiceContext choiceContext, CardPlay play, int hitCount = 1, string vfx = "vfx/vfx_attack_slash")
     {

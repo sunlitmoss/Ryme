@@ -16,7 +16,7 @@ public class SturdyPaper() : WrappingCard<RetainModifier>(CardRarity.Common)
     protected override int ModAmount => 1;
     protected override int InitialCost => 1;
 
-    protected override Func<CardModel, bool>? WrapFilter => (c => !c.Keywords.Contains(CardKeyword.Retain));
+    protected override Func<CardModel, bool>? ExtraFilter => (c => !c.Keywords.Contains(CardKeyword.Retain));
 }
 
 public class RetainModifier : CardModifier

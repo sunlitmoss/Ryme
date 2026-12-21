@@ -38,12 +38,12 @@ public class Gust() : FlurryCard(1, CardRarity.Common, TargetType.AnyEnemy)
         
     }
 
-    protected override Task basePlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override Task BasePlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {   
         return Task.CompletedTask;
     }
 
-    protected override Task flurryPlay(PlayerChoiceContext choiceContext, CardPlay play)
+    protected override Task FlurryPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         return Task.CompletedTask;
     }

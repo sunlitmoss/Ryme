@@ -21,10 +21,10 @@ public class BriskStrike() : FlurryCard(1, CardRarity.Common, TargetType.AnyEnem
     
     protected override int FlurryAmount => 2;
 
-    protected override async Task basePlay(PlayerChoiceContext choiceContext, CardPlay play) =>
+    protected override async Task BasePlay(PlayerChoiceContext choiceContext, CardPlay play) =>
         await Atk(choiceContext, play);
     
-    protected override async Task flurryPlay(PlayerChoiceContext choiceContext, CardPlay play) =>
+    protected override async Task FlurryPlay(PlayerChoiceContext choiceContext, CardPlay play) =>
         await PlayerCmd.GainEnergy(1, Owner);
     
 

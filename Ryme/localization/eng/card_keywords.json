@@ -1,4 +1,7 @@
 {
   "RYME-FLURRY.description": "When played, gain 1 [gold]Flurry[/gold]. Gains a bonus based on your [gold]Flurry[/gold].",
-  "RYME-FLURRY.title": "Flurry"
+  "RYME-FLURRY.title": "Flurry",
+  
+  "RYME-MULL.description": "Cards with [gold]Mull[/gold] [gold]Retain[/gold]. \nWhen [gold]Retained[/gold], trigger this card's [gold]Mull[/gold] effect.",
+  "RYME-MULL.title": "Mull"
 }

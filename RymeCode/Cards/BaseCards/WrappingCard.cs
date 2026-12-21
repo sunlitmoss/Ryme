@@ -21,7 +21,11 @@ public abstract class WrappingCard<TMod>(CardRarity cardRarity) : RymeCard(0, Ca
     
     protected abstract int ModAmount { get; }
     protected abstract int InitialCost { get; }      
-    protected virtual Func<CardModel, bool>? WrapFilter => null;
+    protected virtual Func<CardModel, bool>? ExtraFilter => null;
+    
+    private Func<CardModel, bool> WrapFilter => card =>
+        card is not WrappedCard
+        && (ExtraFilter?.Invoke(card) ?? true);
     
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
@@ -35,7 +39,7 @@ public abstract class WrappingCard<TMod>(CardRarity cardRarity) : RymeCard(0, Ca
         CardModel clone = selected.CreateClone();
 
         var wrapped = (WrappedCard)CombatState!.CreateCard<WrappedCard>(Owner);
-        wrapped.GetDataFromPaper(clone, CreateBonus(), InitialCost);
+        wrapped.GetDataFromPaper(clone, CreateBonus(), InitialCost, this);
 
         await CardCmd.Transform(selected, wrapped);
     }

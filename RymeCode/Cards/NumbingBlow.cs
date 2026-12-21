@@ -24,12 +24,12 @@ public class NumbingBlow() : FlurryCard(2, CardRarity.Common, TargetType.AnyEnem
 
     protected override int FlurryAmount => 2;
 
-    protected override async Task basePlay(PlayerChoiceContext choiceContext, CardPlay play)
+    protected override async Task BasePlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         await Atk(choiceContext, play);
     }
 
-    protected override async Task flurryPlay(PlayerChoiceContext choiceContext, CardPlay play)
+    protected override async Task FlurryPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         await PowerCmd.Apply<WeakPower>(choiceContext, play.Target!, DynamicVars.Weak.IntValue, Owner.Creature, this);
     }

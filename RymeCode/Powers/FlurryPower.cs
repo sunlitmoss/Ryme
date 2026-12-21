@@ -20,6 +20,7 @@ public class FlurryPower() : RymePower
         IEnumerable<Creature> participants)
     {
         if (side != CombatSide.Player) return;
+        if (Owner.HasPower<RetainFlurryPower>()) return;
         await PowerCmd.Remove<FlurryPower>(Owner);
     }
 }

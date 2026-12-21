@@ -29,7 +29,7 @@ public class FrostbitePower : RymePower
     //         await PowerCmd.ModifyAmount(choiceContext, this, -1, null, null);
     // }
 
-    private static async Task Trigger(Creature creature)
+    public async Task Trigger(Creature creature)
     {
         var amt = creature.GetPowerAmount<FrostbitePower>();
         if (amt <= 0) return;

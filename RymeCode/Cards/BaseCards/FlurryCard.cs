@@ -23,16 +23,16 @@ public abstract class FlurryCard(int cost, CardRarity rarity, TargetType target)
         new List<CardKeyword> { FlurryKeyword.Flurry }
             .Concat(AdditionalKeywords);
 
-    protected abstract Task basePlay(PlayerChoiceContext choiceContext, CardPlay play);
-    protected abstract Task flurryPlay(PlayerChoiceContext choiceContext, CardPlay play);
+    protected abstract Task BasePlay(PlayerChoiceContext choiceContext, CardPlay play);
+    protected abstract Task FlurryPlay(PlayerChoiceContext choiceContext, CardPlay play);
     
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)
     {
-        await basePlay(choiceContext, play);
+        await BasePlay(choiceContext, play);
         if (Owner.Creature.GetPowerAmount<FlurryPower>() >=  FlurryAmount) 
-            await flurryPlay(choiceContext, play);
+            await FlurryPlay(choiceContext, play);
     }
 
 }
