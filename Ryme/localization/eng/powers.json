@@ -17,5 +17,9 @@
 
   "RYME-RETAIN_FLURRY_POWER.description": "At the start of your next turn, your [gold]Flurry[/gold] does not reset.",
   "RYME-RETAIN_FLURRY_POWER.smartDescription": "At the start of your next {Amount:plural:turn|{} turns}, your [gold]Flurry[/gold] does not reset.",
-  "RYME-RETAIN_FLURRY_POWER.title": "Retain Flurry"
+  "RYME-RETAIN_FLURRY_POWER.title": "Retain Flurry",
+
+  "RYME-CYCLONE_POWER.description": "At the start of your turn, put a random card from your [gold]Discard Pile[/gold] to your hand and upgrade it.",
+  "RYME-CYCLONE_POWER.smartDescription": "At the start of your turn, put [blue]{Amount}[/blue] random {Amount:plural:card|cards} from your [gold]Discard Pile[/gold] to your hand and upgrade it.",
+  "RYME-CYCLONE_POWER.title": "Cyclone"
 }

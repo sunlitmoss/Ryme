@@ -99,5 +99,19 @@
   "RYME-VELVET_MANTLE.title": "Velvet Mantle",
 
   "RYME-VINTAGE_PAPER.description": "Wrap a card. \nUnwrap for 3[energy] to give it [gold]Mull[/gold] for all its values.",
-  "RYME-VINTAGE_PAPER.title": "Vintage Paper"
+  "RYME-VINTAGE_PAPER.title": "Vintage Paper",
+
+  "RYME-BANK.description": "Gain {Block:diff()} [gold]Block[/gold]. \n{IfUpgraded:show:Choose a card|A random card} in your hand [gold]Retains[/gold] this turn.",
+  "RYME-BANK.title": "Bank",
+  "RYME-BANK.selectionScreenPrompt": "Choose a card to Retain this turn.",
+
+  "RYME-HOARD.description": "Draw {Cards:diff()} cards. \nThey [gold]Retain[/gold] this turn.",
+  "RYME-HOARD.title": "Hoard",
+
+  "RYME-BUNDLE_UP.description": "Gain {Block:diff()} [gold]Block[/gold]. \nDraw {Cards:diff()} additional cards at the start of your next turn.",
+  "RYME-BUNDLE_UP.title": "Bundle Up",
+
+  "RYME-CYCLONE.description": "At the start of your turn, put a random card from your [gold]Discard Pile[/gold] to your hand and upgrade it.",
+  "RYME-CYCLONE.title": "Cyclone"
+
 }

@@ -19,7 +19,9 @@ namespace Ryme.RymeCode.Cards.BaseCards;
 public abstract class RymeCard(int cost, CardType type, CardRarity rarity, TargetType target) :
     CustomCardModel(cost, type, rarity, target)
 {
-    
+
+    protected async Task Draw(PlayerChoiceContext choiceContext) =>
+        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
      public async Task PowerUp() =>
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
     
@@ -42,10 +44,8 @@ public abstract class RymeCard(int cost, CardType type, CardRarity rarity, Targe
         }
     }
 
-    protected async Task Block(CardPlay play)
-    {
+    protected async Task Block(CardPlay play) =>
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
-    }
     
     protected async Task AoeAtk(PlayerChoiceContext choiceContext, CardPlay play, int hitCount = 1, string vfx = "vfx/vfx_attack_slash")
     {
