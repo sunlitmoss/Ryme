@@ -21,7 +21,8 @@ public class CyclonePower() : RymePower
     public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if (!participants.Contains(Owner)) return;
-        var pile = PileType.Discard.GetPile(Owner!.Player);
+        if (Owner.Player == null) return;
+        var pile = PileType.Discard.GetPile(Owner.Player);
         var source = pile.Cards;
         var cards = source.ToList().UnstableShuffle(Owner.Player.RunState.Rng.CombatCardSelection).Take(Amount) ?? throw new ArgumentNullException("source.ToList().UnstableShuffle(Owner.Player.RunState.Rng.CombatCardSelection).Take(Amount)");
         foreach (var c in cards)
