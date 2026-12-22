@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using Ryme.RymeCode.Character;
 using Ryme.RymeCode.Extensions;
+using Ryme.RymeCode.Powers;
 
 namespace Ryme.RymeCode.Cards.BaseCards;
 
@@ -20,12 +21,23 @@ public abstract class RymeCard(int cost, CardType type, CardRarity rarity, Targe
     CustomCardModel(cost, type, rarity, target)
 {
 
-    protected async Task Draw(PlayerChoiceContext choiceContext) =>
-        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, Owner);
-     public async Task PowerUp() =>
+    protected async Task TriggerFrostbiteAOE(int amt)
+    {
+        foreach (var e in CombatState!.HittableEnemies)
+        {
+            FrostbitePower? pow = e.GetPower<FrostbitePower>();
+            if (pow == null) continue;
+            for (var i = amt; i > 0; i--)
+                await pow.Trigger(e);
+        }
+    }
+    protected async Task Draw(PlayerChoiceContext choiceContext, int amt) =>
+        await CardPileCmd.Draw(choiceContext, amt, Owner);
+
+    protected async Task PowerUp() =>
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
     
-    public async Task Cast() =>
+    protected async Task Cast() =>
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.PowerUpAnimDelay);
     
     protected async Task Atk(PlayerChoiceContext choiceContext, CardPlay play, int times = 1)

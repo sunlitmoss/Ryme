@@ -21,5 +21,13 @@
 
   "RYME-CYCLONE_POWER.description": "At the start of your turn, put a random card from your [gold]Discard Pile[/gold] to your hand and upgrade it.",
   "RYME-CYCLONE_POWER.smartDescription": "At the start of your turn, put [blue]{Amount}[/blue] random {Amount:plural:card|cards} from your [gold]Discard Pile[/gold] to your hand and upgrade it.",
-  "RYME-CYCLONE_POWER.title": "Cyclone"
+  "RYME-CYCLONE_POWER.title": "Cyclone",
+
+  "RYME-GATHERING_STORM_POWER.description": "Whenever you gain [gold]Flurry[/gold], gain [gold]Block[/gold].",
+  "RYME-GATHERING_STORM_POWER.smartDescription": "Whenever you gain [gold]Flurry[/gold], gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "RYME-GATHERING_STORM_POWER.title": "Gathering Storm",
+
+  "RYME-SQUALL_POWER.description": "Whenever you gain [gold]Flurry[/gold], deal damage to ALL enemies.",
+  "RYME-SQUALL_POWER.smartDescription": "Whenever you gain [gold]Flurry[/gold], deal [blue]{Amount}[/blue] damage to ALL enemies.",
+  "RYME-SQUALL_POWER.title": "Squall"
 }

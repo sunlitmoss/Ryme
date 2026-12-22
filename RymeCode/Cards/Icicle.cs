@@ -11,7 +11,7 @@ using Ryme.RymeCode.Powers;
 namespace Ryme.RymeCode.Cards;
 
 public class Icicle() : RymeCard(1, CardType.Attack,
-    CardRarity.Uncommon, TargetType.AnyEnemy)
+    CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

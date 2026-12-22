@@ -112,6 +112,26 @@
   "RYME-BUNDLE_UP.title": "Bundle Up",
 
   "RYME-CYCLONE.description": "At the start of your turn, put a random card from your [gold]Discard Pile[/gold] to your hand and upgrade it.",
-  "RYME-CYCLONE.title": "Cyclone"
+  "RYME-CYCLONE.title": "Cyclone",
+  
+  "RYME-HEAP.description": "Draw cards until your [gold]Hand[/gold] is full.",
+  "RYME-HEAP.title": "Heap",
 
+  "RYME-WHITEOUT.description": "Deal {Damage:diff()} damage to ALL enemies. \nGain {Block:diff()} [gold]Block[/gold]. \nTrigger [gold]Frostbite[/gold] on ALL enemies.",
+  "RYME-WHITEOUT.title": "Whiteout",
+  
+  "RYME-SQUALL.description": "Whenever you gain [gold]Flurry[/gold], deal {PowAmt:diff()} damage to ALL enemies.",
+  "RYME-SQUALL.title": "Squall",
+
+  "RYME-SNAP_FREEZE.description": "Deal {Damage:diff()} damage. \nApply {FrostbitePower:diff()} [gold]Frostbite[/gold]. \nTrigger ALL [gold]Frostbite[/gold] {Repeat:diff()} {Repeat:plural:time|times}.",
+  "RYME-SNAP_FREEZE.title": "Snap Freeze",
+
+  "RYME-COLD_SNAP.description": "Deal {Damage:diff()} damage to ALL enemies. \nApply {FrostbitePower:diff()} [gold]Frostbite[/gold] to ALL enemies.",
+  "RYME-COLD_SNAP.title": "Cold Snap",
+
+  "RYME-GATHERING_STORM.description": "Whenever you gain [gold]Flurry[/gold], gain {PowAmt:diff()} [gold]Block[/gold].",
+  "RYME-GATHERING_STORM.title": "Gathering Storm",
+
+  "RYME-SPLINTERING.description": "Whenever you deal damage to an enemy with [gold]Frostbite[/gold], deal {PowAmt:diff()} damage to ALL other enemies.",
+  "RYME-SPLINTERING.title": "Splintering"
 }
